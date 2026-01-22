@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "is_top=false": {
+      "model": "travelstones:block/travel_stone_on"
+    },
+    "is_top=true": {
+      "model": "travelstones:block/invisible"
+    }
+  }
+}

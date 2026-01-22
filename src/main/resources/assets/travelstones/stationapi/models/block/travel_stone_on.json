@@ -1,0 +1,52 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "travelstones:block/travel_stone",
+		"1": "travelstones:block/travel_stone_text",
+		"particle": "travelstones:block/travel_stone"
+	},
+	"elements": [
+		{
+			"name": "base",
+			"from": [0, 0, 0],
+			"to": [16, 4, 16],
+			"faces": {
+				"north": {"uv": [8, 0, 16, 2.5], "texture": "#0"},
+				"east": {"uv": [8, 0, 16, 2.5], "texture": "#0"},
+				"south": {"uv": [8, 0, 16, 2.5], "texture": "#0"},
+				"west": {"uv": [8, 0, 16, 2.5], "texture": "#0"},
+				"up": {"uv": [0, 8, 8, 16], "texture": "#0"},
+				"down": {"uv": [0, 8, 8, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pillar",
+			"from": [2, 4, 2],
+			"to": [14, 30, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 4, 2]},
+			"faces": {
+				"north": {"uv": [8, 3, 14, 16], "texture": "#0"},
+				"east": {"uv": [8, 3, 14, 16], "texture": "#0"},
+				"south": {"uv": [8, 3, 14, 16], "texture": "#0"},
+				"west": {"uv": [8, 3, 14, 16], "texture": "#0"},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#0"},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#missing"}
+			}
+		},
+		{
+			"name": "text",
+			"from": [2, 4, 2],
+			"to": [14, 30, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 4, 2]},
+			"faces": {
+				"north": {"uv": [8, 3, 14, 16], "texture": "#1", "emission":  1.0},
+				"east": {"uv": [8, 3, 14, 16], "texture": "#1", "emission":  1.0},
+				"south": {"uv": [8, 3, 14, 16], "texture": "#1", "emission":  1.0},
+				"west": {"uv": [8, 3, 14, 16], "texture": "#1", "emission":  1.0},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#1", "emission":  1.0},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#missing"}
+			}
+		}
+	]
+}

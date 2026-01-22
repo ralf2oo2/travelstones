@@ -1,0 +1,17 @@
+{
+  "parent": "block/cube",
+  "elements": [
+    {
+      "from": [0,0,0],
+      "to": [0,0,0],
+      "faces": {
+        "north": {"texture": "#missing"},
+        "east": {"texture": "#missing"},
+        "south": {"texture": "#missing"},
+        "west": {"texture": "#missing"},
+        "up": {"texture": "#missing"},
+        "down": {"texture": "#missing"}
+      }
+    }
+  ]
+}
