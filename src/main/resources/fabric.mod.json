@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "travelstones",
+  "version": "${version}",
+
+  "name": "Travel Stones",
+  "description": "",
+  "authors": [
+    "Ralf2oo2"
+  ],
+
+  "license": "MIT",
+  "icon": "assets/travelstones/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "net.ralf2oo2.travelstones.TravelStones",
+      "net.ralf2oo2.travelstones.init.BlockListener",
+      "net.ralf2oo2.travelstones.init.BlockEntityListener",
+      "net.ralf2oo2.travelstones.init.PacketListener"
+    ],
+    "stationapi:event_bus_client": [
+      "net.ralf2oo2.travelstones.init.ModelPredicateProviderListener"
+    ],
+    "stationapi:event_bus_server": [
+    ]
+  },
+  "mixins": [
+    "template.mixins.json"
+  ],
+
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3"
+  }
+}
