@@ -1,0 +1,8 @@
+{
+  "parent": "travelstones:block/travel_stone_on",
+  "textures": {
+    "base": "travelstones:block/travel_stone",
+    "text": "travelstones:block/travel_stone_text",
+    "particle": "minecraft:block/stone"
+  }
+}

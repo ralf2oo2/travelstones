@@ -1,0 +1,12 @@
+{
+  "overrides": [
+    {
+      "predicate": {"travelstones:on_state": 0},
+      "model": "travelstones:block/stone_travel_stone_off"
+    },
+    {
+      "predicate": {"travelstones:on_state": 1},
+      "model": "travelstones:block/stone_travel_stone_on"
+    }
+  ]
+}

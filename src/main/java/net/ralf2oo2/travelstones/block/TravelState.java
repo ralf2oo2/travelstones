@@ -5,6 +5,7 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.block.BlockState;
 import net.modificationstation.stationapi.api.registry.DimensionRegistry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
@@ -20,6 +21,9 @@ public class TravelState extends PersistentState {
         super(id);
     }
 
+    public void addDestination(World world, int x, int y, int z){
+        addDestination(world, new BlockPos(x, y, z));
+    }
     public void addDestination(World world, BlockPos blockPos){
         Optional<Identifier> dimensionId = DimensionRegistry.INSTANCE.getIdByLegacyId(world.dimension.id);
         if(dimensionId.isEmpty()){
@@ -30,9 +34,13 @@ public class TravelState extends PersistentState {
             return;
         }
         destinations.add(toAdd);
+        markDirty();
     }
 
     public List<TravelDestination> getDestinations(@Nullable World world){
+
+        removeInvalidDestinations(world);
+
         if (world == null) {
             return List.copyOf(destinations);
         }
@@ -64,10 +72,38 @@ public class TravelState extends PersistentState {
                 if(dimension != dest.dimension()) {
                     continue;
                 }
-
+                BlockState blockState = world.getBlockState(dest.blockPos());
+                if(!blockState.contains(TravelStoneBlock.IS_TOP) || blockState.get(TravelStoneBlock.IS_TOP)){
+                    destinations.remove(dest);
+                }
+                markDirty();
             }
 
         }
+    }
+
+    public boolean hasDestination(World world, int x, int y, int z){
+        return hasDestination(world, new BlockPos(x, y, z));
+    }
+
+    public boolean hasDestination(World world, BlockPos pos){
+        Identifier dimension = null;
+        if(world != null){
+            Optional<Identifier> dimensionId = DimensionRegistry.INSTANCE.getIdByLegacyId(world.dimension.id);
+            if(dimensionId.isPresent()){
+                dimension = dimensionId.get();
+            }
+        }
+        if(dimension == null){
+            return false;
+        }
+
+        for(TravelDestination destination : destinations){
+            if(destination.blockPos().equals(pos) && destination.dimension().equals(dimension)){
+                return true;
+            }
+        }
+        return  false;
     }
 
     @Override

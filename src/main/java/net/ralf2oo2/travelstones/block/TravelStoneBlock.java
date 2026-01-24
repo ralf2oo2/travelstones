@@ -4,7 +4,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
@@ -17,6 +19,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.world.BlockStateView;
 import net.ralf2oo2.travelstones.block.entity.TravelStoneBlockEntity;
 import net.ralf2oo2.travelstones.init.BlockListener;
+import net.ralf2oo2.util.TravelStateHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,10 +28,10 @@ public class TravelStoneBlock extends TemplateBlockWithEntity {
 
     public static BooleanProperty IS_TOP = BooleanProperty.of("is_top");
 
-    private static float  WIDTH = 1f / 16f * 12;
-    private static float  WIDTH_OFFSET = (1f - (1f / 16f * 12)) * 0.5f;
-    private static float  TOP_HEIGHT = 1f / 16f * 2;
-    private static float  BASE_HEIGHT = 1f / 16f * 4;
+    private static final float  WIDTH = 1f / 16f * 12;
+    private static final float  WIDTH_OFFSET = (1f - (1f / 16f * 12)) * 0.5f;
+    private static final float  TOP_HEIGHT = 1f / 16f * 2;
+    private static final float  BASE_HEIGHT = 1f / 16f * 4;
 
     public TravelStoneBlock(Identifier identifier, Material material) {
         super(identifier, material);
@@ -64,6 +67,14 @@ public class TravelStoneBlock extends TemplateBlockWithEntity {
                 world.setBlock(x, y, z, 0);
             }
         }
+    }
+
+    public BlockPos getBottomBlock(World world, int x, int y, int z){
+        BlockState blockState = world.getBlockState(x, y, z);
+        if(blockState.contains(IS_TOP) && blockState.get(IS_TOP)){
+            return new BlockPos(x, y - 1, z);
+        }
+        return new BlockPos(x, y, z);
     }
 
     @Override
@@ -111,5 +122,20 @@ public class TravelStoneBlock extends TemplateBlockWithEntity {
             return List.of();
         }
         return List.of(new ItemStack(this));
+    }
+
+    @Override
+    public boolean onUse(World world, int x, int y, int z, PlayerEntity player) {
+        TravelState travelState = TravelStateHelper.getOrCreateState(world, player);
+
+        BlockPos bottom = getBottomBlock(world, x, y, z);
+        if(world.getBlockEntity(bottom.getX(), bottom.getY(), bottom.getZ()) instanceof TravelStoneBlockEntity blockEntity){
+            blockEntity.setHasDestination(true);
+        }
+        if(world.isRemote){
+            return true;
+        }
+        travelState.addDestination(world, bottom);
+        return true;
     }
 }
